@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flask-rasp"
-version = "0.1.0"
-description = "RASP for Flask: report or block shell commands, eval, pickle loads and outbound connections per request. By EyalSec."
+version = "0.1.1"
+description = "Runtime application self-protection (RASP) for Flask: report or block shell commands, eval, pickle loads and outbound connections per request. By EyalSec."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "EyalSec", email = "support@eyalsec.com"}]
 requires-python = ">=3.9"
-dependencies = ["eyalsec-guard>=0.1.2", "Flask>=2.2"]
-keywords = ["rasp", "runtime application self-protection", "flask", "python security", "eyalsec", "es-python", "flask extension", "command injection", "code injection", "pickle", "ssrf", "appsec"]
+dependencies = ["Flask>=2.2"]
+keywords = ["rasp", "runtime-application-self-protection", "runtime application self-protection", "in-app-firewall", "waf", "security", "python-security", "appsec", "application-security", "flask", "flask-extension", "command-injection", "code-injection", "insecure-deserialization", "pickle", "ssrf", "audit-hooks", "eyalsec", "es-python"]
 classifiers = [
   "Environment :: Web Environment",
   "Framework :: Flask",
@@ -36,10 +36,13 @@ test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/EyalSec/flask-rasp"
+Documentation = "https://github.com/EyalSec/flask-rasp#readme"
 Source = "https://github.com/EyalSec/flask-rasp"
 Issues = "https://github.com/EyalSec/flask-rasp/issues"
-"Flask runtime protection" = "https://eyalsec.com/docs/flask-rasp"
-"es-python" = "https://eyalsec.com"
+Changelog = "https://github.com/EyalSec/flask-rasp/blob/main/CHANGELOG.md"
+Related = "https://eyalsec.com/docs/python-security-tools"
+"es-python: Flask runtime protection" = "https://eyalsec.com/docs/flask-runtime-protection"
+"EyalSec documentation" = "https://eyalsec.com/docs"
 
 [tool.setuptools.packages.find]
 where = ["src"]

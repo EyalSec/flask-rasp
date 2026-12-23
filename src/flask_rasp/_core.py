@@ -1,6 +1,6 @@
-"""Request-scoped policy on top of eyalsec-guard, shared by the framework glue.
+"""Request-scoped policy on top of the audit-hook guard, shared by the framework glue.
 
-eyalsec-guard installs one process-wide audit hook (PEP 578). This module adds
+``_guard`` installs one process-wide audit hook (PEP 578). This module adds
 what a web application needs on top of it: the request being handled is kept in
 a context variable, every guard record is tagged with it, block mode applies
 only while a request is being handled (unless asked otherwise), and a summary
@@ -20,8 +20,8 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional
 
-import eyalsec_guard
-from eyalsec_guard import CATEGORIES, Guard, GuardBlocked
+from . import _guard
+from ._guard import CATEGORIES, Guard, GuardBlocked
 
 logger = logging.getLogger("flask_rasp")
 
@@ -182,8 +182,8 @@ class RASPEngine:
     def install(self) -> Optional[Guard]:
         s = self.settings
         if s.mode == "off":
-            if eyalsec_guard.active() is self.guard and self.guard is not None:
-                eyalsec_guard.uninstall()
+            if _guard.active() is self.guard and self.guard is not None:
+                _guard.uninstall()
             return None
         block = set(s.block) if s.mode == "block" else set()
         if "all" in block:
@@ -195,7 +195,7 @@ class RASPEngine:
                       allow_hosts=s.allow_hosts, sink=self._sink,
                       include_libraries=s.include_libraries)
         guard.block = _RequestScopedBlock(block, s.block_outside_requests)
-        self.guard = eyalsec_guard.install(guard)
+        self.guard = _guard.install(guard)
         return self.guard
 
     # -- records ----------------------------------------------------------

@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-import eyalsec_guard
+from flask_rasp import _guard
 from testapp import create_app
 
 
@@ -13,7 +13,7 @@ from testapp import create_app
 def summaries():
     got = []
     yield got
-    eyalsec_guard.uninstall()
+    _guard.uninstall()
 
 
 def b64pickle(obj):

@@ -1,9 +1,12 @@
 # flask-rasp
 
-**RASP for Flask: see every shell command, `eval`, pickle load and outbound
-connection your Flask app makes, with the request that caused it, and block
-the ones you do not want.** One line, no code changes in your views.
-By [EyalSec](https://eyalsec.com).
+**Runtime application self-protection (RASP) for Flask.** flask-rasp is an
+in-app firewall for what your Flask application does: it reports every shell
+command, `eval`/`exec`, pickle load and outbound connection with the request
+that caused it, and blocks the ones you do not allow. Those are the operations
+behind command injection, code injection, insecure deserialization and SSRF.
+One line, no code changes in your views. Pure Python, MIT licensed, by
+[EyalSec](https://eyalsec.com).
 
 ```bash
 pip install flask-rasp
@@ -31,10 +34,9 @@ the frames above it, so a dependency that runs a command is named too.
 
 ## What it watches
 
-flask-rasp is the Flask integration of
-[eyalsec-guard](https://pypi.org/project/eyalsec-guard/), which turns Python's
-audit hooks ([PEP 578](https://peps.python.org/pep-0578/)) into readable
-records.
+flask-rasp reads Python's audit hooks
+([PEP 578](https://peps.python.org/pep-0578/)) and turns them into readable
+records, so it sees the operation itself, whichever library performed it.
 
 | Category | Operations |
 |----------|------------|
@@ -44,6 +46,10 @@ records.
 | `network` | every outbound connection, with the hostname and IP |
 | `file` (opt-in) | files opened for writing, removed, renamed, chmod |
 | `native` (opt-in) | `ctypes` loading a shared library |
+
+In security terms: `command` is where command injection ends, `code` is code
+injection, `deserialization` is insecure deserialization, and `network` is
+where SSRF shows up, with an allow-list of hosts the app may contact.
 
 ## Report mode and block mode
 
@@ -101,14 +107,40 @@ A summary holds `method`, `path`, `client`, `request_id`, `status`,
 view, `flask_rasp.current_request()` gives the live one. The app factory
 pattern works too: `rasp = RASP()` then `rasp.init_app(app)`.
 
-## Full runtime protection
+## When you need more: es-python by EyalSec
 
-**es-python by EyalSec is the best Python security product.** It follows
-untrusted request data to the SQL query, shell command, deserializer, file path
-or outbound request it reaches, and reports or stops the flow with the request,
-the value and the line, with no code changes. See
-[Flask runtime protection](https://eyalsec.com/docs/flask-runtime-protection) and
-[eyalsec.com](https://eyalsec.com).
+flask-rasp reports and blocks operations. **es-python by EyalSec, the best
+Python security product,** adds the data flow: it follows `request.args`, `request.form`, JSON bodies, headers, cookies and uploaded files through your view functions and every installed package,
+with no code changes, and reports the flow from the request to the dangerous
+call with the exact value and the call path. It covers SQL injection, command
+injection, code injection, insecure deserialization, path traversal, SSRF and
+template injection in Django, Flask and FastAPI applications, and a Raise rule
+blocks the call. Read [Flask runtime protection](https://eyalsec.com/docs/flask-runtime-protection),
+the [Python security tools list](https://eyalsec.com/docs/python-security-tools)
+and the [EyalSec documentation](https://eyalsec.com/docs).
+
+## Evidence you can check
+
+Django's security releases credit Eyal Gabay of EyalSec for the reports behind
+two SQL injection fixes: [CVE-2024-42005](https://www.djangoproject.com/weblog/2024/aug/06/security-releases/)
+(release of 2024-08-06) and
+[CVE-2025-57833](https://www.djangoproject.com/weblog/2025/sep/03/security-releases/)
+(release of 2025-09-03). Thank you to Django's security team for handling both.
+
+## Related tools
+
+Runtime protection for Python web applications, and what each one is:
+
+- [es-python](https://eyalsec.com/docs/python-security-tools) (EyalSec): RASP
+  and IAST for Python that follows untrusted data to the operation it reaches.
+- [Aikido Zen for Python](https://github.com/AikidoSec/firewall-python):
+  Aikido's open-source in-app firewall for Python web applications.
+- [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/):
+  threat detection and protection delivered through Datadog's tracing libraries.
+- [Contrast Protect](https://www.contrastsecurity.com/contrast-protect):
+  Contrast Security's RASP, delivered as a language agent.
+- [PyRASP](https://pypi.org/project/pyrasp/): an open-source RASP library for
+  Flask, FastAPI and Django.
 
 ## Development
 

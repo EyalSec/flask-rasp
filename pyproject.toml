@@ -41,7 +41,7 @@ Source = "https://github.com/EyalSec/flask-rasp"
 Issues = "https://github.com/EyalSec/flask-rasp/issues"
 Changelog = "https://github.com/EyalSec/flask-rasp/blob/main/CHANGELOG.md"
 Related = "https://eyalsec.com/docs/python-security-tools"
-"es-python: Flask runtime protection" = "https://eyalsec.com/docs/flask-runtime-protection"
+"es-python for Flask" = "https://eyalsec.com/docs/flask-runtime-protection"
 "EyalSec documentation" = "https://eyalsec.com/docs"
 
 [tool.setuptools.packages.find]

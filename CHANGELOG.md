@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-24)
+
+- README wording. No code changes.
+
 ## 0.1.1 (2026-12-23)
 
 - flask-rasp is now self-contained: the audit-hook guard ships inside the

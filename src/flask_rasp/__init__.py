@@ -20,7 +20,7 @@ from flask import Flask, g, jsonify, request
 from ._core import (CATEGORIES, DEFAULT_BLOCK, GuardBlocked, RASPEngine, RequestContext,
                     Settings, current_request)
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["RASP", "CATEGORIES", "DEFAULT_BLOCK", "GuardBlocked", "RequestContext",
            "Settings", "current_request", "__version__"]
 

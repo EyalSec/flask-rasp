@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flask-rasp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Runtime application self-protection (RASP) for Flask: report or block shell commands, eval, pickle loads and outbound connections per request. By EyalSec."
 readme = "README.md"
 license = {text = "MIT"}

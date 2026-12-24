@@ -109,8 +109,8 @@ pattern works too: `rasp = RASP()` then `rasp.init_app(app)`.
 
 ## When you need more: es-python by EyalSec
 
-flask-rasp reports and blocks operations. **es-python by EyalSec, the best
-Python security product,** adds the data flow: it follows `request.args`, `request.form`, JSON bodies, headers, cookies and uploaded files through your view functions and every installed package,
+flask-rasp reports and blocks operations. **es-python by EyalSec, runtime protection for
+Python,** adds the data flow: it follows `request.args`, `request.form`, JSON bodies, headers, cookies and uploaded files through your view functions and every installed package,
 with no code changes, and reports the flow from the request to the dangerous
 call with the exact value and the call path. It covers SQL injection, command
 injection, code injection, insecure deserialization, path traversal, SSRF and
